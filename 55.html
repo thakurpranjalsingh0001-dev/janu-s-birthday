@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 18th Janhvi!</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+    <style>
+        :root {
+            --primary: #ff4d6d;
+            --secondary: #ffb3c1;
+            --dark: #0d0d0d;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(-45deg, #0d0d0d, #1a0f11, #2d0a11, #0d0d0d);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #ffffff;
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            text-align: center;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            z-index: 10;
+            padding: 40px 20px;
+            width: 95%;
+            max-width: 900px;
+            padding-bottom: 100px;
+        }
+
+        h1#title {
+            font-family: 'Pacifico', cursive;
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            color: var(--primary);
+            text-shadow: 0 0 20px rgba(255, 77, 109, 0.5);
+        }
+
+        #mainBtn, .replay-btn {
+            padding: 18px 50px;
+            font-family: 'Pacifico', cursive;
+            font-size: 1.5rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 30px rgba(255, 77, 109, 0.4);
+            transition: 0.3s;
+        }
+
+        #mainBtn { margin-top: 30vh; animation: pulseBtn 2s infinite; }
+        .replay-btn { margin-top: 30px; display: none; }
+
+        @keyframes pulseBtn {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        #surprise-section { display: none; }
+
+        #typing-text {
+            font-size: 1.4rem;
+            color: var(--secondary);
+            margin: 20px 0;
+            min-height: 60px;
+        }
+
+        .funny-accent {
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 5px solid var(--primary);
+            padding: 20px;
+            margin: 20px auto;
+            border-radius: 10px;
+            font-style: italic;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: 1s ease;
+        }
+
+        .photo-gallery {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .photo-gallery img {
+            width: 240px;
+            height: 320px;
+            object-fit: cover;
+            border-radius: 15px;
+            border: 4px solid var(--primary);
+            opacity: 0;
+            transform: scale(0.8);
+            transition: all 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .photo-gallery img.reveal { opacity: 1; transform: scale(1); }
+
+        .sorry-note {
+            background: rgba(255, 77, 109, 0.1);
+            padding: 25px;
+            border-radius: 20px;
+            border: 1px dashed var(--primary);
+            opacity: 0;
+            transition: 2s ease;
+            margin-top: 40px;
+        }
+
+        /* Music Toggle Button */
+        .music-control {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(255, 77, 109, 0.8);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 100;
+            font-size: 1.5rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+        }
+
+        .heart {
+            position: fixed;
+            bottom: -10%;
+            color: var(--primary);
+            z-index: 1;
+            animation: float 5s linear infinite;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="birthdayMusic" loop>
+        <source src="https://www.chosic.com/wp-content/uploads/2021/04/Happy-Birthday-to-You-Acoustic-Guitar.mp3" type="audio/mpeg">
+    </audio>
+
+    <div class="music-control" onclick="toggleMusic()" title="Toggle Music">??</div>
+
+    <div class="container">
+        <h1 id="title">Wait for it...</h1>
+        <button id="mainBtn" onclick="startSurprise()">Open the Magic ?</button>
+
+        <div id="surprise-section">
+            <div id="typing-text"></div>
+
+            <div id="funnyBox" class="funny-accent">
+                "18 years of Janhvi... and somehow the world hasn't exploded yet! ?? You're the only person I know who can be both a GENIUS and a complete MANDBUDDHI at the same time. Here's to more years of our weirdness!"
+            </div>
+
+            <div class="photo-gallery" id="gallery">
+                <img src="janu01.jpg.jpeg" alt="Janu 1">
+                <img src="janu02.jpg.jpeg" alt="Janu 2">
+                <img src="janu03.jpg.jpeg" alt="Janu 3">
+                <img src="janu04.jpg.jpeg" alt="Janu 4">
+                <img src="janu05.jpg.jpeg" alt="Janu 5">
+                <img src="janu05.jpg(1).jpeg" alt="Janu 6">
+            </div>
+
+            <div id="sorryNote" class="sorry-note">
+                <h3 style="color: var(--primary);">A Small Confession... ??</h3>
+                <p>Janhvi, I know I haven't been there to wish you for the last two years... but not this year! I'm back now, abb to pareshan karunga hii..hehe! Abb kya dekh rhi ho? Izzat se mera Thankyou do!</p>
+                <div style="font-family: 'Pacifico'; font-size: 1.8rem; color: var(--primary);">With Heart, Pranjal</div>
+            </div>
+            
+            <h2 id="finalMessage" style="display:none; color:#ff4d6d; margin: 40px 0; font-family: 'Pacifico'; font-size: 3rem;">Happy 18th, Janu! ??</h2>
+            
+            <button class="replay-btn" id="replayBtn" onclick="resetAndPlay()">Replay Magic ??</button>
+        </div>
+    </div>
+
+    <script>
+        const message = `? Happy Birthday Janhvi! ?\nIt took 6 hours of code and a lot of caffeine, but maine kar liyaa. Welcome to adulthood!`;
+        let index = 0;
+        let musicPlaying = false;
+
+        function toggleMusic() {
+            const music = document.getElementById('birthdayMusic');
+            if (music.paused) {
+                music.play();
+                musicPlaying = true;
+            } else {
+                music.pause();
+                musicPlaying = false;
+            }
+        }
+
+        function typeEffect() {
+            if (index < message.length) {
+                const char = message.charAt(index);
+                document.getElementById("typing-text").innerHTML += char === "\n" ? "<br>" : char;
+                index++;
+                setTimeout(typeEffect, 60);
+            } else {
+                revealSurprise();
+            }
+        }
+
+        function startSurprise() {
+            document.getElementById('birthdayMusic').play();
+            musicPlaying = true;
+            document.getElementById('mainBtn').style.display = 'none';
+            document.getElementById('surprise-section').style.display = 'block';
+            document.getElementById('title').innerText = "Surprise! ??";
+            typeEffect();
+            setInterval(createHeart, 400);
+        }
+
+        function revealSurprise() {
+            document.getElementById('funnyBox').style.opacity = '1';
+            document.getElementById('funnyBox').style.transform = 'translateY(0)';
+
+            const images = document.querySelectorAll('.photo-gallery img');
+            images.forEach((img, i) => {
+                setTimeout(() => {
+                    img.classList.add('reveal');
+                    confetti({ particleCount: 20, origin: { x: Math.random(), y: 0.7 }, colors: ['#ff4d6d', '#ffffff'] });
+                }, 1000 + (i * 800)); 
+            });
+
+            setTimeout(() => {
+                document.getElementById('sorryNote').style.opacity = '1';
+                document.getElementById('finalMessage').style.display = 'block';
+                document.getElementById('replayBtn').style.display = 'inline-block';
+                bigFinish();
+            }, 1200 + (images.length * 800));
+        }
+
+        function resetAndPlay() {
+            // Reset elements
+            document.getElementById('finalMessage').style.display = 'none';
+            document.getElementById('sorryNote').style.opacity = '0';
+            document.getElementById('funnyBox').style.opacity = '0';
+            document.querySelectorAll('.photo-gallery img').forEach(img => img.classList.remove('reveal'));
+            revealSurprise(); // Trigger reveal again
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '??';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }
+
+        function bigFinish() {
+            var end = Date.now() + (5 * 1000);
+            (function frame() {
+                confetti({ particleCount: 3, angle: 60, spread: 55, origin: { x: 0 }, colors: ['#ff4d6d', '#ffffff'] });
+                confetti({ particleCount: 3, angle: 120, spread: 55, origin: { x: 1 }, colors: ['#ff4d6d', '#ffffff'] });
+                if (Date.now() < end) requestAnimationFrame(frame);
+            }());
+        }
+    </script>
+</body>
+</html>
